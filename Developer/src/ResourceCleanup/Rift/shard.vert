@@ -1,0 +1,52 @@
+layout(location=0) in vec3 local;
+layout(location=1) in vec2 center;
+layout(location=2) in float index;
+layout(location=3) in float edge;
+out vec3 pos;
+out vec3 original;
+out float strength;
+flat out vec4 params;
+void main(){
+ float a=rand1(index+18.62),b=rand1(index+33.7),c=rand1(index+195.),d=rand1(index+8.77);
+ float r=length(center);
+ vec2 dir=normalize(center+vec2(.000012,.00002));
+ float impact=t-1.582-.315*r-.067*c;
+ float elapsed=max(0.,impact);
+ float shock=1.-exp(-elapsed*5.);
+ float drift=elapsed*.048;
+ float start=4.52+1.66*c+.16*b;
+ float u=sat((t-start)/(1.62+.64*b));
+ float absorb=pow(u,2.1);
+ float whirl=s(4.38,8.4,t);
+ float spin=(t-4.39)*s(4.3,5.4,t);
+ float dive=s(4.4,5.2,t)*(.18+.08*c);
+
+ float pre=s(0.,1.56,t);
+ vec2 p=center*(1.025+.16*pre-.086*s(1.29,1.59,t));
+ float orbit=.22*shock+1.14*drift+spin*(1.12+.84*a)+whirl*(.59+b*.28);
+ float jump=(.21+.39*b)*shock;
+ p+=dir*(jump+drift*.42+.09*blast(t,3.38));
+ p+=vec2(-dir.y,dir.x)*(.114*(b-.5)*shock);
+ p=rot(orbit+absorb*5.7)*p*(1.-dive);
+ p*=1.-absorb*absorb;
+ float z=shock*(-.74+1.58*a)+drift*(a-.4)*1.4+.25*sin(orbit*2.8+c*12.)*s(4.6,6.,t);
+ z=mix(z,-.73,absorb);
+ vec3 v=local;
+ float roll=shock*2.8+elapsed*.75+absorb*3.;
+ v.z*=.52;
+ v.xz=rot((a-.37)*roll*2.2)*v.xz;
+ v.yz=rot((d-.41)*roll*1.87)*v.yz;
+ v.xy=rot((b-.3)*roll)*v.xy;
+ // The outward impulse fractures the faces, exposing incandescent edges.
+ v*=mix(1.021+.16*pre-.086*s(1.29,1.59,t),.165+.275*d,s(0.,.56,elapsed))*(1.-absorb*absorb);
+ pos=vec3(p,z)+v;
+ if(t>7.72)pos.xy=rot(torque(t)*.85)*pos.xy*envelope(t);
+ original=vec3(center+local.xy,local.z);
+ strength=edge;
+ float distance=1.-pos.z;
+ float radial=length(pos.xy)/max(.02,distance);
+ float camera=1.+.108*blast(t,1.69)-.065*blast(t,3.39)+.06*blast(t,4.7);
+ params=vec4(a,b,impact,absorb);
+ gl_Position=vec4((pos.xy*camera-jitter(t)*distance)*2.*res.y/res,(distance-.36),distance);
+ if(absorb>.985||impact<0.)gl_Position=vec4(2,2,2,1);
+}

@@ -1,0 +1,1 @@
+{"Name":"Pain Point Runtime Probe","Author":"local","Version":"1.0.0","Description":"Isolated checks","UniqueID":"local.PainPointProbe","EntryDll":"PainProbe.dll","MinimumApiVersion":"4.0.0","Dependencies":[{"UniqueID":"local.FishCatchCount"}]}

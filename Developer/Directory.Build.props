@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">$(STARDEW_GAME_PATH)</GamePath>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/ValleyToolbox/</PathMap>
+  </PropertyGroup>
+  <Target Name="CheckLocalGameInstall" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GamePath)' == ''" Text="Set STARDEW_GAME_PATH or pass -p:GamePath=&quot;path to Stardew Valley&quot;." />
+    <Error Condition="!Exists('$(GamePath)/Stardew Valley.dll') Or !Exists('$(GamePath)/StardewModdingAPI.dll')"
+           Text="GamePath must point to a Stardew Valley installation with SMAPI installed." />
+  </Target>
+</Project>

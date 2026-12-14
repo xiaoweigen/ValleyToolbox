@@ -1,0 +1,9 @@
+{
+  "Name": "星谷百宝匣 (Valley Toolbox)",
+  "Author": "xixililiO",
+  "Version": "1.24.8",
+  "Description": "Inventory and chest tools, resource cleanup, progress-aware map travel, farm inspection, configurable fishing automation, and checkpoint saves.",
+  "UniqueID": "local.FishCatchCount",
+  "EntryDll": "FishCatchCount.dll",
+  "MinimumApiVersion": "4.5.2"
+}
